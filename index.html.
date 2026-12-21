@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de IP</title>
+</head>
+<body>
+  <h2>Consulta de endereço IP</h2>
+
+  <p>
+    Ao clicar no botão, você autoriza
+    a consulta do seu IP público.
+  </p>
+
+  <button onclick="verIP()">
+    Aceitar e consultar meu IP
+  </button>
+
+  <p id="resultado"></p>
+
+  <script>
+    async function verIP() {
+      const resultado =
+        document.getElementById("resultado");
+
+      resultado.textContent = "Consultando...";
+
+      try {
+        const resposta = await fetch(
+          "https://api.ipify.org?format=json"
+        );
+
+        const dados = await resposta.json();
+
+        resultado.textContent =
+          "Seu IP público: " + dados.ip;
+      } catch (erro) {
+        resultado.textContent =
+          "Não foi possível consultar o IP.";
+      }
+    }
+  </script>
+</body>
+</html>
